@@ -1,0 +1,40 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SKILLS_DIR="$(dirname "$SCRIPT_DIR")"
+
+echo ""
+echo "  aiservers-skills"
+echo "  ----------------------"
+echo ""
+
+for skill in aiservers-init aiservers-engineer aiservers-designer aiservers-qa aiservers-deploy; do
+    target="$SKILLS_DIR/$skill"
+    if [ -L "$target" ] || [ -e "$target" ]; then
+        rm -rf "$target"
+    fi
+    ln -s "$SCRIPT_DIR/$skill" "$target"
+    echo "  /$skill instalado"
+done
+
+echo ""
+echo "  Skills de execução instaladas:"
+echo ""
+echo "    /aiservers-init       Começar um novo projeto"
+echo "    /aiservers-engineer   Validar código"
+echo "    /aiservers-designer   Validar interface"
+echo "    /aiservers-qa         Testar tudo"
+echo "    /aiservers-deploy     Validar deploy e infra"
+echo ""
+
+if [ ! -f "$HOME/.claude/CLAUDE.md" ]; then
+    echo "  Nota: Nenhum ~/.claude/CLAUDE.md encontrado."
+    echo "  Copie o template pra definir seu padrão global:"
+    echo ""
+    echo "    cp $SCRIPT_DIR/CLAUDE.md.template ~/.claude/CLAUDE.md"
+    echo ""
+fi
+
+echo "  Pronto."
+echo ""
